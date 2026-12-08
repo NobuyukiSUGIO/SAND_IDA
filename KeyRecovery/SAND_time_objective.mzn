@@ -4,7 +4,8 @@
 % Usage: append this file to a key-recovery model after removing
 %   - its "solve minimize objective;" item, and
 %   - the data constraint (C_N < 2^n),
-% e.g. with make_variants.py.  For SAND64 add "constraint DD <= 63;".
+% e.g. with make_variants.py, and add "constraint DD <= 63;" (SAND64) or
+% "constraint DD <= 127;" (SAND128), i.e. D_max = n - 1.
 %
 % Variables: the pattern of the model and the amount of data 2^DD.
 %   CN2 = 2 * log2 C_N  (Eq. (1), integer)

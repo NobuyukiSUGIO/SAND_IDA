@@ -6,7 +6,7 @@ objective in SAND_time_objective.mzn.
 
   t<bs>_<r_in><r_out>.mzn : time-oriented objective; the data constraint
                             C_N < 2^n of the model is removed, and the data
-                            is limited to 2^63 for SAND64.
+                            is limited to 2^(n-1) (2^63 for SAND64, 2^127 for SAND128).
 
 Run each instance with, e.g.,
   minizinc --solver cp-sat --parallel 2 t128_43.mzn
@@ -31,8 +31,7 @@ def main(outdir="."):
             s = src.replace(f"int: r_in = {DEFAULT[bs][0]};", f"int: r_in = {r_in};", 1) \
                    .replace(f"int: r_out = {DEFAULT[bs][1]};", f"int: r_out = {r_out};", 1)
             s += "\n" + tobj
-            if bs == 64:
-                s += "\nconstraint DD <= 63;\n"
+            s += f"\nconstraint DD <= {bs - 1};\n"   # D_max = n - 1 (less than the full codebook)
             with open(os.path.join(outdir, f"t{bs}_{r_in}{r_out}.mzn"), "w") as f:
                 f.write(s)
 
